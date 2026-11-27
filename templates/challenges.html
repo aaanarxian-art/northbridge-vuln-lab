@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Security Lab Challenges &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>Security Lab &mdash; Challenges</h1>
+<p class="lead">Set the level to <b class="lvl-txt low">LOW</b> and capture the flags (format <code>FLAG{...}</code>). Then switch to <b class="lvl-txt secure">SECURE</b>, repeat the same attack, and read the code in <code>app.py</code> to see why it fails. Use <b>Reset</b> in the top bar whenever things get messy.</p>
+
+{% set items = [
+ ("1", "SQL Injection &mdash; Login bypass", "Portal Sign in", "Sign in as the <b>admin</b> without knowing the password. The page shows you the exact query it ran.", "The username field ends up inside single quotes. What does <code>--</code> do in SQL?", "Parameterised query + hashed password check + lockout after 5 failures."),
+ ("2", "SQL Injection &mdash; UNION data dump", "Courses search", "Pull the contents of a hidden table out through the course search results.", "The query returns 3 columns. SQLite keeps table names in <code>sqlite_master</code>.", "Parameterised <code>LIKE ?</code> query; errors are not shown."),
+ ("3", "Reflected XSS", "Courses search", "Make the search page run JavaScript (e.g. an <code>alert</code>) from a link you could send someone.", "Your search term is echoed back as &ldquo;Results for&hellip;&rdquo;.", "Jinja auto-escaping + a strict Content-Security-Policy header."),
+ ("4", "Stored XSS", "Freedom Wall", "Leave a post that runs JavaScript for everyone who opens the wall. Bonus: read the <code>role</code> cookie with <code>document.cookie</code>.", "Script tags work, but so do <code>&lt;img src=x onerror=...&gt;</code> payloads.", "Output escaping, length limit, CSP, CSRF token on the form."),
+ ("5", "IDOR", "My Grades", "Read another student's grades. One hidden student has a flag in their report.", "Look at the <code>student_id</code> parameter. Try fuzzing it with Burp Intruder or ffuf &mdash; the number may be a leet one.", "Server checks the record belongs to the logged-in user (or faculty/admin)."),
+ ("6", "Broken Access Control", "Registrar", "Log in as <code>jdoe</code> and get into the Registrar admin panel.", "Inspect your cookies (DevTools &rarr; Storage, or Burp). Who decides you are an admin?", "Role read from the server-side database, never from the client."),
+ ("7", "CSRF", "Account", "Build a page on your own machine (e.g. <code>python3 -m http.server 8000</code>) that changes a logged-in victim's password when they visit it.", "The password endpoint accepts GET requests too. An <code>&lt;img src=...&gt;</code> tag is enough.", "POST only, per-session CSRF token, current password required."),
+ ("8", "OS Command Injection", "IT Services", "Read the file <code>cmdi_flag.txt</code> on the server through the ping tool.", "The input is placed after <code>ping -c 2</code> in a shell. Shells understand <code>;</code>, <code>&amp;&amp;</code>, <code>|</code> and <code>$( )</code>.", "Strict IP/hostname validation and an argument list with no shell."),
+ ("9", "Path Traversal", "Library", "Download <code>data/secret/flag.txt</code>, which is outside the documents folder.", "Look at the <code>file=</code> parameter in the download links. What does <code>../</code> mean?", "<code>send_from_directory</code> rejects paths that leave the folder."),
+ ("10", "Unrestricted File Upload", "Library", "Upload an <code>.html</code> or <code>.svg</code> file that runs JavaScript when opened from the site.", "The server keeps your filename and serves it inline from its own origin.", "Extension allow-list, random filenames, forced download, CSRF token."),
+] %}
+
+<div class="chal-list">
+{% for n, name, where, goal, hint, fix in items %}
+  <div class="chal card">
+    <div class="chal-head"><span class="chal-n">{{ n }}</span><div><h3>{{ name|safe }}</h3><span class="muted">Where: {{ where }}</span></div></div>
+    <p>{{ goal|safe }}</p>
+    <details><summary>Hint</summary><p>{{ hint|safe }}</p></details>
+    <details><summary>How SECURE mode fixes it</summary><p>{{ fix|safe }}</p></details>
+  </div>
+{% endfor %}
+</div>
+
+<div class="card">
+  <h3>Tools worth practising with (all preinstalled on Kali)</h3>
+  <p><b>Burp Suite</b> (intercept &amp; edit requests, Intruder for IDOR), <b>sqlmap</b> (automate challenge 2 &mdash; you'll need your session cookie for logged-in pages), <b>ffuf</b> / <b>gobuster</b> (fuzz parameters &amp; directories), <b>hydra</b> (brute-force the login and watch SECURE mode lock you out), and Firefox DevTools.</p>
+</div>
+{% endblock %}

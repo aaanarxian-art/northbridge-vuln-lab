@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Portal Sign in &middot; Northbridge{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Student &amp; Faculty Portal</h1>
+  <form method="post" class="form card">
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password"></label>
+    <button class="btn">Sign in</button>
+    <p class="muted">Test account: <code>jdoe</code> / <code>password123</code></p>
+  </form>
+  {% if sql_shown %}
+    <div class="debug"><b>Debug &mdash; query executed:</b><code>{{ sql_shown }}</code></div>
+  {% endif %}
+</div>
+{% endblock %}

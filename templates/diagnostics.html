@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}IT Services &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>IT Services &mdash; Network Diagnostics</h1>
+<p class="muted">Check whether a campus server is reachable.</p>
+<form method="post" class="searchbar">
+  <input name="host" value="{{ host }}" placeholder="e.g. 127.0.0.1">
+  <button class="btn">Ping</button>
+</form>
+{% if output %}<pre class="term">{{ output }}</pre>{% endif %}
+{% endblock %}

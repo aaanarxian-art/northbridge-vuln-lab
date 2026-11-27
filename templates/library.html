@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Library &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>Digital Library</h1>
+<div class="grid2">
+  <div class="card">
+    <h3>Course documents</h3>
+    <ul class="doclist">
+      {% for d in docs %}<li><a href="{{ url_for('download', file=d) }}">{{ d }}</a></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Submit a paper</h3>
+    <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="file" name="file" required>
+      <button class="btn">Upload</button>
+    </form>
+    <h3>Student submissions</h3>
+    <ul class="doclist">
+      {% for u in uploads %}<li><a href="{{ url_for('uploaded', name=u) }}">{{ u }}</a></li>
+      {% else %}<li class="muted">Nothing uploaded yet.</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

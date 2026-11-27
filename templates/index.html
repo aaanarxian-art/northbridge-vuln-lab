@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Admissions open &middot; AY 2026&ndash;2027</p>
+    <h1>Shaping the minds that will secure tomorrow.</h1>
+    <p class="lead">Explore programs in Computer Science, Cybersecurity, Mathematics and the Humanities at one of the region's oldest research universities.</p>
+    <div class="hero-cta">
+      <a class="btn" href="{{ url_for('courses') }}">Browse courses</a>
+      <a class="btn ghost" href="{{ url_for('challenges') }}">Start the security lab &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>Quick links</h3>
+    <ul class="ql">
+      <li><a href="{{ url_for('login') }}">Student portal</a></li>
+      <li><a href="{{ url_for('grades') }}">Grade viewer</a></li>
+      <li><a href="{{ url_for('library') }}">Digital library</a></li>
+      <li><a href="{{ url_for('diagnostics') }}">IT network tools</a></li>
+      <li><a href="{{ url_for('admin') }}">Registrar office</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="grid3">
+  <div class="card"><h3>College of Computing</h3><p>From introductory programming to offensive security, taught by active researchers.</p></div>
+  <div class="card"><h3>Research Centers</h3><p>The Vance Institute for Cyber Defense publishes work on secure systems and privacy.</p></div>
+  <div class="card"><h3>Student Life</h3><p>Over 120 organizations, a 24-hour library, and the famous Freedom Wall.</p></div>
+</section>
+
+<section>
+  <h2 class="section-title">Latest from the Freedom Wall</h2>
+  {% for p in posts %}
+    <div class="post"><div class="post-meta">{{ p.author }} &middot; {{ p.created }}</div><div>{{ p.content }}</div></div>
+  {% endfor %}
+</section>
+{% endblock %}

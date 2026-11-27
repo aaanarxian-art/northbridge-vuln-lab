@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Course Catalogue &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>Course Catalogue</h1>
+<form method="get" class="searchbar">
+  <input name="q" value="{{ q }}" placeholder="Search by title or code, e.g. Database">
+  <button class="btn">Search</button>
+</form>
+{% if q %}
+  <p class="muted">Results for:
+    {% if level == 'low' %}<b>{{ q|safe }}</b>{% else %}<b>{{ q }}</b>{% endif %}
+  </p>
+{% endif %}
+{% if error %}<div class="flash err">SQL error: {{ error }}</div>{% endif %}
+<table class="tbl">
+  <thead><tr><th>Code</th><th>Title</th><th>Instructor</th></tr></thead>
+  <tbody>
+  {% for r in rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No courses found.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

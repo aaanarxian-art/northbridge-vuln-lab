@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Grades &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>Grade Report</h1>
+<div class="card">
+  <p><b>{{ student.full_name }}</b> &middot; Student no. {{ student.student_no }}
+     <span class="muted">(record #{{ student.id }})</span></p>
+  <table class="tbl">
+    <thead><tr><th>Course</th><th>Title</th><th>Final grade</th></tr></thead>
+    <tbody>
+    {% for r in rows %}<tr><td>{{ r.course }}</td><td>{{ r.title }}</td><td>{{ r.grade }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">No grades on record.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="muted">Tip: the URL is <code>/grades?student_id={{ student.id }}</code></p>
+{% endblock %}

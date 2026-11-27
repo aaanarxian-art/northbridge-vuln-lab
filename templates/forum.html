@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Freedom Wall &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>The Freedom Wall</h1>
+<p class="muted">Say what's on your mind. Be kind &mdash; your professors read this too.</p>
+<form method="post" class="form card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>New post<textarea name="content" rows="3" required></textarea></label>
+  <button class="btn">Post</button>
+</form>
+{% for p in posts %}
+  <div class="post">
+    <div class="post-meta">{{ p.author }} &middot; {{ p.created }}</div>
+    {% if level == 'low' %}<div>{{ p.content|safe }}</div>{% else %}<div>{{ p.content }}</div>{% endif %}
+  </div>
+{% endfor %}
+{% endblock %}

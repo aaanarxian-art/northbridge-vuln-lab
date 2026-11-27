@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Northbridge University{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="labbar">
+  <div class="wrap labbar-in">
+    <span class="lab-tag">TRAINING LAB</span>
+    <span class="lab-note">Deliberately vulnerable &mdash; run locally only</span>
+    <form method="post" action="{{ url_for('security') }}" class="lvl">
+      <input type="hidden" name="back" value="{{ request.full_path }}">
+      <span>Security:</span>
+      <button name="level" value="low" class="lvl-btn {{ 'on low' if level=='low' }}">Low</button>
+      <button name="level" value="secure" class="lvl-btn {{ 'on secure' if level=='secure' }}">Secure</button>
+    </form>
+    <a href="{{ url_for('challenges') }}" class="lab-link">Challenges</a>
+    <form method="post" action="{{ url_for('reset') }}" class="inline">
+      <button class="lab-link as-link" title="Reset database &amp; uploads">Reset</button>
+    </form>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap mast-in">
+    <a href="{{ url_for('index') }}" class="crest-link">
+      <svg class="crest" viewBox="0 0 64 72" aria-hidden="true">
+        <path d="M32 2 L60 12 V36 C60 54 46 66 32 70 C18 66 4 54 4 36 V12 Z" fill="var(--navy)" stroke="var(--gold)" stroke-width="3"/>
+        <path d="M18 26 h28 M18 34 h28 M18 42 h28" stroke="var(--gold)" stroke-width="3"/>
+        <path d="M32 18 v32" stroke="var(--gold)" stroke-width="3"/>
+      </svg>
+      <span class="wordmark">
+        <span class="wm-name">Northbridge University</span>
+        <span class="wm-sub">Veritas &middot; Scientia &middot; Servitium &mdash; Est. 1921</span>
+      </span>
+    </a>
+    <div class="who">
+      {% if user %}
+        <span>{{ user.full_name }} <small>({{ user.role }})</small></span>
+        <a href="{{ url_for('logout') }}">Sign out</a>
+      {% else %}
+        <a class="btn-sm" href="{{ url_for('login') }}">Portal Sign in</a>
+      {% endif %}
+    </div>
+  </div>
+  <nav class="mainnav">
+    <div class="wrap nav-in">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('courses') }}">Courses</a>
+      <a href="{{ url_for('library') }}">Library</a>
+      <a href="{{ url_for('forum') }}">Freedom Wall</a>
+      <a href="{{ url_for('grades') }}">My Grades</a>
+      <a href="{{ url_for('diagnostics') }}">IT Services</a>
+      <a href="{{ url_for('settings') }}">Account</a>
+      <a href="{{ url_for('admin') }}">Registrar</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap main">
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><strong>Northbridge University</strong><br>A fictional institution for security training.<br>No real data is stored here.</div>
+    <div>Current level: <b class="lvl-txt {{ level }}">{{ level|upper }}</b></div>
+  </div>
+</footer>
+</body>
+</html>

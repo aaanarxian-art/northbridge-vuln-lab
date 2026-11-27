@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Account &middot; Northbridge{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Account Settings</h1>
+  <form method="post" action="{{ url_for('change_password') }}" class="form card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if level == 'secure' %}
+      <label>Current password<input type="password" name="current_password" required></label>
+    {% endif %}
+    <label>New password<input type="password" name="new_password" required></label>
+    <button class="btn">Change password</button>
+  </form>
+</div>
+{% endblock %}

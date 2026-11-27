@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Registrar &middot; Northbridge{% endblock %}
+{% block content %}
+<h1>Office of the Registrar</h1>
+<div class="flagbox">Restricted area reached: <code>{{ flag }}</code></div>
+<table class="tbl">
+  <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Name</th><th>Email</th><th>No.</th></tr></thead>
+  <tbody>
+  {% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.full_name }}</td><td>{{ u.email }}</td><td>{{ u.student_no }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

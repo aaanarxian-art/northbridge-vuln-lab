@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="narrow">
+  <h1>Security level</h1>
+  <p>Current level: <b class="lvl-txt {{ level }}">{{ level|upper }}</b></p>
+  <form method="post" class="form card">
+    <button name="level" value="low" class="btn">Low (vulnerable)</button>
+    <button name="level" value="secure" class="btn ghost">Secure (patched)</button>
+  </form>
+</div>
+{% endblock %}
